@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Student Marks - Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Marks — {{ student.full_name }}</h2>
+    <p class="subtitle">Roll No: {{ student.roll_no }} &nbsp;|&nbsp; {{ student.department }}</p>
+</div>
+
+<div class="admin-actions">
+    <a href="/admin/add_marks" class="btn-primary">+ Add More Marks</a>
+    <a href="/admin" class="btn-secondary">Back to Dashboard</a>
+</div>
+
+<div class="table-card">
+    <h3>Subject-wise Marks</h3>
+    {% if marks %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Max Marks</th>
+                <th>Exam Type</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in marks %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ m.subject_name }}</td>
+                <td><strong>{{ m.marks }}</strong></td>
+                <td>{{ m.max_marks }}</td>
+                <td>{{ m.exam_type | capitalize }}</td>
+                <td>{{ m.exam_year }}</td>
+                <td>
+                    {% if m.marks >= 50 %}
+                        <span class="badge pass">Pass</span>
+                    {% else %}
+                        <span class="badge fail">Fail</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="/admin/edit_mark/{{ m.result_id }}" class="action-link edit">Edit</a>
+                    <a href="/admin/delete_mark/{{ m.result_id }}"
+                       class="action-link delete"
+                       onclick="return confirm('Delete this mark record?')">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="total-row">
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong>{{ marks | sum(attribute='marks') }}</strong></td>
+                <td><strong>{{ marks | sum(attribute='max_marks') }}</strong></td>
+                <td colspan="4"></td>
+            </tr>
+        </tfoot>
+    </table>
+    {% else %}
+        <div class="empty-state">No marks entered yet for this student.</div>
+    {% endif %}
+</div>
+{% endblock %}

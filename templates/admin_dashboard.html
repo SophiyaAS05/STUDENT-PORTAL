@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Admin Dashboard</h2>
+    <p class="subtitle">Total Students: {{ count }}</p>
+</div>
+
+{% if error %}
+    <div class="error-msg">{{ error }}</div>
+{% endif %}
+
+<div class="admin-actions">
+    <a href="/admin/add_marks" class="btn-primary">+ Add Marks</a>
+    <a href="/admin/add_subject" class="btn-secondary">+ Add Subject</a>
+</div>
+
+<div class="table-card">
+    <h3>All Students — Ranked by Total Marks</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Roll No</th>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>Batch</th>
+                <th>Total Marks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr {% if loop.index == 1 %}class="top-rank"{% endif %}>
+                <td>
+                    {% if loop.index == 1 %}
+                        <span class="rank-badge gold">#1</span>
+                    {% elif loop.index == 2 %}
+                        <span class="rank-badge silver">#2</span>
+                    {% elif loop.index == 3 %}
+                        <span class="rank-badge bronze">#3</span>
+                    {% else %}
+                        #{{ loop.index }}
+                    {% endif %}
+                </td>
+                <td>{{ s.roll_no }}</td>
+                <td>{{ s.full_name }}</td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.batch_year }}</td>
+                <td><strong>{{ s.total }}</strong></td>
+                <td class="action-cell">
+                    <a href="/admin/student_marks/{{ s.student_id }}" class="action-link view">View Marks</a>
+                    <a href="/admin/edit_student/{{ s.student_id }}" class="action-link edit">Edit</a>
+                    <a href="/admin/delete_student/{{ s.student_id }}"
+                       class="action-link delete"
+                       onclick="return confirm('Delete {{ s.full_name }}? This will remove all their marks too.')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

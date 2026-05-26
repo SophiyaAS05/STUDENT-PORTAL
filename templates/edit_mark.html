@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Edit Mark - Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Edit Mark</h2>
+    <p class="subtitle">Subject: {{ result.subject_name }}</p>
+</div>
+
+<div class="form-card">
+    <form method="POST" action="/admin/edit_mark/{{ result.result_id }}">
+        <div class="form-group">
+            <label>Subject</label>
+            <input type="text" value="{{ result.subject_name }}" disabled style="background:#f0f0f0; color:#888;">
+        </div>
+        <div class="form-group">
+            <label>Marks Obtained (Max: {{ result.max_marks }})</label>
+            <input type="number" name="marks" value="{{ result.marks }}"
+                   required min="0" max="{{ result.max_marks }}">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Exam Type</label>
+                <select name="exam_type">
+                    <option value="external" {% if result.exam_type == 'external' %}selected{% endif %}>External</option>
+                    <option value="internal" {% if result.exam_type == 'internal' %}selected{% endif %}>Internal</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Exam Year</label>
+                <input type="number" name="exam_year" value="{{ result.exam_year }}"
+                       required min="2000" max="2030">
+            </div>
+        </div>
+        <button type="submit" class="btn-primary">Update Marks</button>
+        <a href="/admin/student_marks/{{ result.student_id }}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

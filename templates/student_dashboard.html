@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Welcome, {{ student.full_name }}</h2>
+    <p class="subtitle">Your student profile</p>
+</div>
+
+{% if error %}
+    <div class="error-msg">{{ error }}</div>
+{% endif %}
+
+{% if student %}
+<div class="profile-card">
+    <div class="avatar">{{ student.full_name[0] }}</div>
+    <div class="profile-info">
+        <table class="info-table">
+            <tr>
+                <td class="label">Full Name</td>
+                <td>{{ student.full_name }}</td>
+            </tr>
+            <tr>
+                <td class="label">Roll Number</td>
+                <td>{{ student.roll_no }}</td>
+            </tr>
+            <tr>
+                <td class="label">Department</td>
+                <td>{{ student.department }}</td>
+            </tr>
+            <tr>
+                <td class="label">Batch Year</td>
+                <td>{{ student.batch_year }}</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="action-cards">
+    <a href="/results" class="action-card">
+        <div class="action-icon">&#128196;</div>
+        <div class="action-title">View Results</div>
+        <div class="action-desc">Check your marks, grade and rank</div>
+    </a>
+</div>
+{% endif %}
+{% endblock %}

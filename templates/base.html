@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if session.user_id %}
+<nav class="navbar">
+    <div class="nav-brand">Student Portal</div>
+    <div class="nav-links">
+        {% if session.role == 'student' %}
+            <a href="/dashboard">Dashboard</a>
+            <a href="/results">My Results</a>
+        {% elif session.role == 'admin' %}
+            <a href="/admin">Students</a>
+            <a href="/admin/add_marks">Add Marks</a>
+            <a href="/admin/add_subject">Add Subject</a>
+        {% endif %}
+        <a href="/logout" class="btn-logout">Logout</a>
+    </div>
+</nav>
+{% endif %}
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for msg in messages %}
+        <p>{{ msg }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

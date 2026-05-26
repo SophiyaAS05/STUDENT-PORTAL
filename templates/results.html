@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Results - Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Examination Results</h2>
+    {% if student %}
+    <p class="subtitle">{{ student.full_name }} &nbsp;|&nbsp; {{ student.roll_no }}</p>
+    {% endif %}
+</div>
+
+{% if error %}
+    <div class="error-msg">{{ error }}</div>
+{% endif %}
+
+{% if rank_data %}
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-label">Total Marks</div>
+        <div class="stat-value">{{ total }} / {{ max_total }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Percentage</div>
+        <div class="stat-value">{{ percentage }}%</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Grade</div>
+        <div class="stat-value grade-{{ grade }}">{{ grade }}</div>
+    </div>
+    <div class="stat-card highlight">
+        <div class="stat-label">Class Rank</div>
+        <div class="stat-value">
+            {% if rank_data.student_rank %}
+                #{{ rank_data.student_rank }}
+            {% else %}
+                #1
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% if marks %}
+<div class="table-card">
+    <h3>Subject-wise Marks</h3>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Subject</th>
+                <th>Marks Obtained</th>
+                <th>Max Marks</th>
+                <th>Percentage</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for m in marks %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ m.subject_name }}</td>
+                <td>{{ m.marks }}</td>
+                <td>{{ m.max_marks }}</td>
+                <td>{{ "%.1f"|format(m.marks / m.max_marks * 100) }}%</td>
+                <td>
+                    {% if m.marks >= 50 %}
+                        <span class="badge pass">Pass</span>
+                    {% else %}
+                        <span class="badge fail">Fail</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="total-row">
+                <td colspan="2"><strong>Total</strong></td>
+                <td><strong>{{ total }}</strong></td>
+                <td><strong>{{ max_total }}</strong></td>
+                <td><strong>{{ percentage }}%</strong></td>
+                <td></td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% else %}
+    <div class="empty-state">No results found. Please contact your administrator.</div>
+{% endif %}
+{% endblock %}

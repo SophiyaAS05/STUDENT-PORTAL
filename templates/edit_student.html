@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Edit Student - Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Edit Student Profile</h2>
+    <p class="subtitle">{{ student.roll_no }}</p>
+</div>
+
+<div class="form-card">
+    <form method="POST" action="/admin/edit_student/{{ student.student_id }}">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" value="{{ student.full_name }}" required>
+            </div>
+            <div class="form-group">
+                <label>Roll Number</label>
+                <input type="text" name="roll_no" value="{{ student.roll_no }}" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department">
+                    {% for dept in ['Computer Science', 'Information Technology', 'Electronics', 'Mechanical'] %}
+                    <option value="{{ dept }}"
+                        {% if student.department == dept %}selected{% endif %}>
+                        {{ dept }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Batch Year</label>
+                <input type="number" name="batch_year" value="{{ student.batch_year }}"
+                       required min="2000" max="2030">
+            </div>
+        </div>
+        <button type="submit" class="btn-primary">Save Changes</button>
+        <a href="/admin" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

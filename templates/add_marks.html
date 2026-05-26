@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Add Marks - Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Add Student Marks</h2>
+</div>
+
+<div class="form-card">
+    <form method="POST" action="/admin/add_marks">
+        <div class="form-group">
+            <label>Select Student</label>
+            <select name="student_id" required>
+                <option value="">-- Select Student --</option>
+                {% for s in students %}
+                <option value="{{ s.student_id }}">{{ s.roll_no }} - {{ s.full_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Select Subject</label>
+            <select name="subject_id" required>
+                <option value="">-- Select Subject --</option>
+                {% for sub in subjects %}
+                <option value="{{ sub.subject_id }}">{{ sub.subject_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Marks Obtained</label>
+                <input type="number" name="marks" required min="0" max="100" placeholder="0 - 100">
+            </div>
+            <div class="form-group">
+                <label>Exam Type</label>
+                <select name="exam_type">
+                    <option value="external">External</option>
+                    <option value="internal">Internal</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Exam Year</label>
+                <input type="number" name="exam_year" required placeholder="e.g. 2024" min="2000" max="2030">
+            </div>
+        </div>
+        <button type="submit" class="btn-primary">Save Marks</button>
+        <a href="/admin" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}
