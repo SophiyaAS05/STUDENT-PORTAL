@@ -2,8 +2,9 @@ import mysql.connector
 
 def get_connection():
     return mysql.connector.connect(
-        host="localhost",
+        host="reseau.proxy.rlwy.net",
         user="root",
-        password="root123",   
-        database="student_portal"
+        password="tkZqUIInaysYnBPfRuAgEkjJsDrDFHpI",
+        database="railway",
+        port=19013
     )
