@@ -3,11 +3,11 @@
 
 {% block content %}
 <div class="page-header">
-    <h2>Add Student Marks</h2>
+    <h2>{{ title_label|default('Admin') }} Add Student Marks</h2>
 </div>
 
 <div class="form-card">
-    <form method="POST" action="/admin/add_marks">
+    <form method="POST" action="{{ request.path }}">
         <div class="form-group">
             <label>Select Student</label>
             <select name="student_id" required>
@@ -44,7 +44,7 @@
             </div>
         </div>
         <button type="submit" class="btn-primary">Save Marks</button>
-        <a href="/admin" class="btn-secondary">Cancel</a>
+        <a href="{{ back_url }}" class="btn-secondary">Cancel</a>
     </form>
 </div>
 {% endblock %}

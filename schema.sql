@@ -5,9 +5,12 @@ CREATE TABLE IF NOT EXISTS users (
     user_id    INT PRIMARY KEY AUTO_INCREMENT,
     username   VARCHAR(50) UNIQUE NOT NULL,
     password   VARCHAR(255) NOT NULL,
-    role       ENUM('student', 'admin') DEFAULT 'student',
+    role       ENUM('student', 'faculty', 'admin') DEFAULT 'student',
     created_at DATETIME DEFAULT NOW()
 );
+
+ALTER TABLE users
+    MODIFY role ENUM('student', 'faculty', 'admin') DEFAULT 'student';
 
 CREATE TABLE IF NOT EXISTS students (
     student_id  INT PRIMARY KEY AUTO_INCREMENT,
@@ -16,6 +19,20 @@ CREATE TABLE IF NOT EXISTS students (
     roll_no     VARCHAR(20) UNIQUE NOT NULL,
     department  VARCHAR(50),
     batch_year  YEAR,
+    profile_photo VARCHAR(255),
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS faculty (
+    faculty_id   INT PRIMARY KEY AUTO_INCREMENT,
+    user_id      INT NOT NULL UNIQUE,
+    full_name    VARCHAR(100) NOT NULL,
+    employee_id  VARCHAR(20) UNIQUE NOT NULL,
+    department   VARCHAR(50),
+    designation  VARCHAR(60),
+    email        VARCHAR(100),
+    phone        VARCHAR(20),
+    profile_photo VARCHAR(255),
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
@@ -39,6 +56,12 @@ CREATE TABLE IF NOT EXISTS results (
 
 INSERT INTO users (username, password, role) VALUES
 ('admin', SHA2('admin123', 256), 'admin');
+
+INSERT INTO users (username, password, role) VALUES
+('faculty1', SHA2('faculty123', 256), 'faculty');
+
+INSERT INTO faculty (user_id, full_name, employee_id, department, designation, email, phone) VALUES
+(LAST_INSERT_ID(), 'Dr. Anita Rao', 'FAC-1001', 'Computer Science', 'Professor', 'anita.rao@example.com', '9876543210');
 
 INSERT INTO subjects (subject_name, max_marks, department) VALUES
 ('Python Programming',  100, 'Computer Science'),

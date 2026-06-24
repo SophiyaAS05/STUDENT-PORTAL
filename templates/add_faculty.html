@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Add Faculty - Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Add Faculty Member</h2>
+    <p class="subtitle">Create the login and profile details for a teacher.</p>
+</div>
+
+{% if error %}
+    <div class="error-msg">{{ error }}</div>
+{% endif %}
+
+<div class="form-card">
+    <form method="POST" action="/admin/add_faculty">
+        <div class="form-row">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required placeholder="faculty username">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required placeholder="temporary password">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="full_name" required placeholder="Faculty full name">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Employee ID</label>
+                <input type="text" name="employee_id" required placeholder="EMP-1001">
+            </div>
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department">
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Mechanical">Mechanical</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Designation</label>
+                <input type="text" name="designation" required placeholder="Professor / Lecturer">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" placeholder="teacher@example.com">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Phone</label>
+            <input type="text" name="phone" placeholder="Optional contact number">
+        </div>
+        <button type="submit" class="btn-primary">Create Faculty</button>
+        <a href="/admin" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

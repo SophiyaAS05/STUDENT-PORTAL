@@ -14,11 +14,17 @@
     <div class="nav-links">
         {% if session.role == 'student' %}
             <a href="/dashboard">Dashboard</a>
+            <a href="/profile">Profile</a>
             <a href="/results">My Results</a>
-        {% elif session.role == 'admin' %}
+    {% elif session.role == 'faculty' %}
+      <a href="/faculty">Dashboard</a>
+      <a href="/profile">Profile</a>
+      <a href="/faculty/add_marks">Add Marks</a>
+    {% elif session.role == 'admin' %}
             <a href="/admin">Students</a>
             <a href="/admin/add_marks">Add Marks</a>
             <a href="/admin/add_subject">Add Subject</a>
+      <a href="/admin/add_faculty">Add Faculty</a>
         {% endif %}
         <a href="/logout" class="btn-logout">Logout</a>
     </div>

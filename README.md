@@ -15,9 +15,11 @@ student_portal/
     ├── login.html                ← Login page
     ├── register.html             ← Student registration
     ├── student_dashboard.html    ← Student home page
+    ├── faculty_dashboard.html    ← Faculty home page
     ├── results.html              ← Marks + rank display
     ├── admin_dashboard.html      ← Admin: all students ranked
     ├── add_marks.html            ← Admin: enter student marks
+    ├── add_faculty.html          ← Admin: create faculty account
     └── add_subject.html          ← Admin: add new subject
 ```
 
@@ -51,6 +53,10 @@ Open browser: http://127.0.0.1:5000
 - Username: admin
 - Password: admin123
 
+## Default Faculty Login
+- Username: faculty1
+- Password: faculty123
+
 ## Routes
 | Route               | Method   | Access  | Purpose                        |
 |---------------------|----------|---------|--------------------------------|
@@ -58,9 +64,12 @@ Open browser: http://127.0.0.1:5000
 | /register           | GET/POST | Public  | Student registration           |
 | /dashboard          | GET      | Student | Profile page                   |
 | /results            | GET      | Student | Marks + correlated subq rank   |
+| /faculty            | GET      | Faculty | Faculty dashboard              |
 | /admin              | GET      | Admin   | All students ranked            |
 | /admin/add_marks    | GET/POST | Admin   | Enter student marks            |
+| /faculty/add_marks  | GET/POST | Faculty | Enter department marks         |
 | /admin/add_subject  | GET/POST | Admin   | Add new subject                |
+| /admin/add_faculty  | GET/POST | Admin   | Create faculty account         |
 | /logout             | GET      | All     | Clear session                  |
 
 ## SQL Topics Covered

@@ -8,8 +8,8 @@
 </div>
 
 <div class="admin-actions">
-    <a href="/admin/add_marks" class="btn-primary">+ Add More Marks</a>
-    <a href="/admin" class="btn-secondary">Back to Dashboard</a>
+    <a href="{{ back_url }}" class="btn-secondary">Back to Dashboard</a>
+    <a href="{{ '/faculty/add_marks' if session.role == 'faculty' else '/admin/add_marks' }}" class="btn-primary">+ Add More Marks</a>
 </div>
 
 <div class="table-card">
@@ -45,10 +45,14 @@
                     {% endif %}
                 </td>
                 <td>
-                    <a href="/admin/edit_mark/{{ m.result_id }}" class="action-link edit">Edit</a>
-                    <a href="/admin/delete_mark/{{ m.result_id }}"
-                       class="action-link delete"
-                       onclick="return confirm('Delete this mark record?')">Delete</a>
+                    {% if can_edit %}
+                        <a href="{{ '/faculty/edit_mark/' if session.role == 'faculty' else '/admin/edit_mark/' }}{{ m.result_id }}" class="action-link edit">Edit</a>
+                    {% endif %}
+                    {% if can_delete %}
+                        <a href="/admin/delete_mark/{{ m.result_id }}"
+                           class="action-link delete"
+                           onclick="return confirm('Delete this mark record?')">Delete</a>
+                    {% endif %}
                 </td>
             </tr>
             {% endfor %}

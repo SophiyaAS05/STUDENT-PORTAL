@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Edit Faculty - Admin{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Edit Faculty Profile</h2>
+    <p class="subtitle">{{ faculty.employee_id }}</p>
+</div>
+
+<div class="form-card profile-form">
+    <form method="POST" enctype="multipart/form-data">
+        <div class="profile-card profile-editor">
+            {% if faculty.profile_photo %}
+            <img class="profile-photo" src="{{ url_for('static', filename=faculty.profile_photo) }}" alt="{{ faculty.full_name }}">
+            {% else %}
+            <div class="avatar">{{ faculty.full_name[0] }}</div>
+            {% endif %}
+            <div class="profile-info">
+                <div class="form-group">
+                    <label>Profile Photo</label>
+                    <input type="file" name="profile_photo" accept="image/*">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" value="{{ faculty.full_name }}" required>
+            </div>
+            <div class="form-group">
+                <label>Employee ID</label>
+                <input type="text" name="employee_id" value="{{ faculty.employee_id }}" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department">
+                    {% for dept in ['Computer Science', 'Information Technology', 'Electronics', 'Mechanical'] %}
+                    <option value="{{ dept }}" {% if faculty.department == dept %}selected{% endif %}>{{ dept }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Designation</label>
+                <input type="text" name="designation" value="{{ faculty.designation }}" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ faculty.email }}">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ faculty.phone }}">
+            </div>
+        </div>
+        <button type="submit" class="btn-primary">Save Changes</button>
+        <a href="/admin" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

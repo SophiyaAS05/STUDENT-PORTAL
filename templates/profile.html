@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Profile - Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>{% if role == 'student' %}Student Profile{% else %}Faculty Profile{% endif %}</h2>
+    <p class="subtitle">Update your details and profile photo</p>
+</div>
+
+{% if error %}
+    <div class="error-msg">{{ error }}</div>
+{% endif %}
+
+<div class="form-card profile-form">
+    <form method="POST" enctype="multipart/form-data">
+        <div class="profile-card profile-editor">
+            {% if profile.profile_photo %}
+            <img class="profile-photo" src="{{ url_for('static', filename=profile.profile_photo) }}" alt="{{ profile.full_name }}">
+            {% else %}
+            <div class="avatar">{{ profile.full_name[0] }}</div>
+            {% endif %}
+            <div class="profile-info">
+                <div class="form-group">
+                    <label>Profile Photo</label>
+                    <input type="file" name="profile_photo" accept="image/*">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="full_name" value="{{ profile.full_name }}" required>
+            </div>
+            {% if role == 'student' %}
+            <div class="form-group">
+                <label>Roll Number</label>
+                <input type="text" name="roll_no" value="{{ profile.roll_no }}" required>
+            </div>
+            {% else %}
+            <div class="form-group">
+                <label>Employee ID</label>
+                <input type="text" name="employee_id" value="{{ profile.employee_id }}" required>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Department</label>
+                <select name="department">
+                    {% for dept in ['Computer Science', 'Information Technology', 'Electronics', 'Mechanical'] %}
+                    <option value="{{ dept }}" {% if profile.department == dept %}selected{% endif %}>{{ dept }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% if role == 'student' %}
+            <div class="form-group">
+                <label>Batch Year</label>
+                <input type="number" name="batch_year" value="{{ profile.batch_year }}" min="2000" max="2030" required>
+            </div>
+            {% else %}
+            <div class="form-group">
+                <label>Designation</label>
+                <input type="text" name="designation" value="{{ profile.designation }}" required>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if role == 'faculty' %}
+        <div class="form-row">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ profile.email }}">
+            </div>
+            <div class="form-group">
+                <label>Phone</label>
+                <input type="text" name="phone" value="{{ profile.phone }}">
+            </div>
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn-primary">Save Changes</button>
+        <a href="{{ '/dashboard' if role == 'student' else '/faculty' }}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

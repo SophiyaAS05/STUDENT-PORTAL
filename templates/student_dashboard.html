@@ -13,7 +13,11 @@
 
 {% if student %}
 <div class="profile-card">
+    {% if student.profile_photo %}
+    <img class="profile-photo" src="{{ url_for('static', filename=student.profile_photo) }}" alt="{{ student.full_name }}">
+    {% else %}
     <div class="avatar">{{ student.full_name[0] }}</div>
+    {% endif %}
     <div class="profile-info">
         <table class="info-table">
             <tr>
@@ -37,6 +41,11 @@
 </div>
 
 <div class="action-cards">
+    <a href="/profile" class="action-card accent-card">
+        <div class="action-icon">&#128100;</div>
+        <div class="action-title">Update Profile</div>
+        <div class="action-desc">Change your details or photo</div>
+    </a>
     <a href="/results" class="action-card">
         <div class="action-icon">&#128196;</div>
         <div class="action-title">View Results</div>

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Faculty Dashboard - Student Portal{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Faculty Dashboard</h2>
+    {% if faculty %}
+        <p class="subtitle">{{ faculty.full_name }} &nbsp;|&nbsp; {{ faculty.designation }}{% if faculty.department %} &nbsp;|&nbsp; {{ faculty.department }}{% endif %}</p>
+    {% else %}
+        <p class="subtitle">Faculty overview and marks management</p>
+    {% endif %}
+</div>
+
+{% if error %}
+    <div class="error-msg">{{ error }}</div>
+{% endif %}
+
+{% if faculty %}
+<div class="profile-card faculty-profile">
+    {% if faculty.profile_photo %}
+    <img class="profile-photo" src="{{ url_for('static', filename=faculty.profile_photo) }}" alt="{{ faculty.full_name }}">
+    {% else %}
+    <div class="avatar">{{ faculty.full_name[0] }}</div>
+    {% endif %}
+    <div class="profile-info">
+        <div class="profile-name">{{ faculty.full_name }}</div>
+        <div class="profile-meta">{{ faculty.designation }}{% if faculty.department %} · {{ faculty.department }}{% endif %}</div>
+        <div class="profile-actions">
+            <a href="/profile" class="btn-primary">Edit Profile</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="stats-row">
+    <div class="stat-card highlight">
+        <div class="stat-label">Assigned Students</div>
+        <div class="stat-value">{{ count }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Access Level</div>
+        <div class="stat-value" style="font-size:18px;">Faculty</div>
+    </div>
+</div>
+
+<div class="admin-actions">
+    <a href="/faculty/add_marks" class="btn-primary">+ Add Marks</a>
+    <a href="/profile" class="btn-secondary">Profile</a>
+</div>
+
+<div class="table-card">
+    <h3>Students You Can Manage</h3>
+    {% if students %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Roll No</th>
+                <th>Full Name</th>
+                <th>Department</th>
+                <th>Batch</th>
+                <th>Total Marks</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.roll_no }}</td>
+                <td>{{ s.full_name }}</td>
+                <td>{{ s.department }}</td>
+                <td>{{ s.batch_year }}</td>
+                <td><strong>{{ s.total }}</strong></td>
+                <td class="action-cell">
+                    <a href="/faculty/student_marks/{{ s.student_id }}" class="action-link view">View Marks</a>
+                    <a href="/faculty/add_marks" class="action-link edit">Add Marks</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No students are assigned to this faculty member yet.</div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -8,7 +8,7 @@
 </div>
 
 <div class="form-card">
-    <form method="POST" action="/admin/edit_mark/{{ result.result_id }}">
+    <form method="POST" action="{{ request.path }}">
         <div class="form-group">
             <label>Subject</label>
             <input type="text" value="{{ result.subject_name }}" disabled style="background:#f0f0f0; color:#888;">
@@ -33,7 +33,7 @@
             </div>
         </div>
         <button type="submit" class="btn-primary">Update Marks</button>
-        <a href="/admin/student_marks/{{ result.student_id }}" class="btn-secondary">Cancel</a>
+        <a href="{{ back_url }}" class="btn-secondary">Cancel</a>
     </form>
 </div>
 {% endblock %}

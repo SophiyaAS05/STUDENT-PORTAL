@@ -4,7 +4,7 @@
 {% block content %}
 <div class="page-header">
     <h2>Admin Dashboard</h2>
-    <p class="subtitle">Total Students: {{ count }}</p>
+    <p class="subtitle">Students: {{ count }} &nbsp;|&nbsp; Faculty: {{ faculty_count|default(0) }}</p>
 </div>
 
 {% if error %}
@@ -14,6 +14,7 @@
 <div class="admin-actions">
     <a href="/admin/add_marks" class="btn-primary">+ Add Marks</a>
     <a href="/admin/add_subject" class="btn-secondary">+ Add Subject</a>
+    <a href="/admin/add_faculty" class="btn-secondary">+ Add Faculty</a>
 </div>
 
 <div class="table-card">
@@ -62,5 +63,46 @@
             {% endfor %}
         </tbody>
     </table>
+</div>
+
+<div class="table-card">
+    <h3>Faculty Records</h3>
+    {% if faculties %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Employee ID</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in faculties %}
+            <tr>
+                <td>{{ f.full_name }}</td>
+                <td>{{ f.employee_id }}</td>
+                <td>{{ f.department }}</td>
+                <td>{{ f.designation }}</td>
+                <td>{{ f.email }}</td>
+                <td>{{ f.phone }}</td>
+                <td class="action-cell">
+                    <a href="/admin/edit_faculty/{{ f.faculty_id }}" class="action-link edit">Edit</a>
+                    <a href="/admin/delete_faculty/{{ f.faculty_id }}"
+                       class="action-link delete"
+                       onclick="return confirm('Delete {{ f.full_name }}?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <div class="empty-state">No faculty accounts have been added yet.</div>
+    {% endif %}
 </div>
 {% endblock %}
